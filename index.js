@@ -1,6 +1,5 @@
 import express from "express";//framework eka ekiyanne dipendances eka
 import mongoose from "mongoose";//database eka
-import studentRouter from "./routers/studentrouter.js";//connect to the router
 import userRouter from "./routers/userrouter.js";
 import authenticateUser from "./middleweres/authentication.js";
 import productRouter from "./routers/productrouter.js";
@@ -20,7 +19,6 @@ mongoose.connect(mongodburi).then(
 app.use(express.json())
 app.use(authenticateUser)
 
-app.use("/student",studentRouter)
 app.use("/users",userRouter)
 app.use("/products",productRouter)
 //middle wer eka express.json
